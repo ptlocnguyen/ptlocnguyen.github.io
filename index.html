@@ -18,17 +18,35 @@
     <nav class="navbar">
       <a href="#home" class="logo">Loc Nguyen</a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: Auto" data-theme-toggle>
+          Auto
+        </button>
+
+        <div class="language-switcher" aria-label="Language switcher">
+          <button class="language-btn active" type="button" data-lang-option="en" aria-pressed="true">EN</button>
+          <button class="language-btn" type="button" data-lang-option="vi" aria-pressed="false">VI</button>
+        </div>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
         ☰
-      </button>
+        </button>
+      </div>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#research">Research & Awards</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#research" data-i18n="nav.research">Research & Awards</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -38,31 +56,55 @@
     <section id="home" class="hero section">
       <div class="container hero-content">
         <div class="hero-text">
-          <p class="eyebrow">Final-year Computer Science Student</p>
-          <h1>Hi, I'm <span>Phan Ton Loc Nguyen</span></h1>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Final-year Computer Science Student</p>
+          <h1 data-i18n-html="hero.title">Hi, I'm <span>Phan Ton Loc Nguyen</span></h1>
 
-          <p class="hero-description">
+          <p class="hero-description" data-i18n="hero.description">
             I am an Information Technology student majoring in Computer Science at
             Industrial University of Ho Chi Minh City. I am interested in Software
             Engineering, Artificial Intelligence, Computer Vision, IoT, and Cloud-based systems.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn primary-btn">View Projects</a>
-            <a href="assets/cv/Nguyen-Phan-Ton-Loc-CV.pdf" class="btn secondary-btn" target="_blank">
+            <a href="#projects" class="btn primary-btn" data-i18n="hero.viewProjects">View Projects</a>
+            <a href="assets/cv/Nguyen-Phan-Ton-Loc-CV.pdf" class="btn secondary-btn" target="_blank" rel="noopener noreferrer" data-i18n="hero.downloadCv">
               Download CV
             </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Recruiter snapshot">
+            <div class="metric-card">
+              <strong>8.70</strong>
+              <span data-i18n="snapshot.gpa">GPA / 10.00</span>
+            </div>
+            <div class="metric-card">
+              <strong>3</strong>
+              <span data-i18n="snapshot.papers">Research papers</span>
+            </div>
+            <div class="metric-card">
+              <strong>4+</strong>
+              <span data-i18n="snapshot.awards">Awards & certificates</span>
+            </div>
+            <div class="metric-card">
+              <strong>2026</strong>
+              <span data-i18n="snapshot.graduation">Expected graduation</span>
+            </div>
           </div>
         </div>
 
         <div class="hero-card">
-          <div class="avatar-placeholder">
+          <div class="profile-photo" id="profilePhotoFrame">
+            <img
+              src="assets/images/profile.jpg"
+              alt="Portrait of Phan Ton Loc Nguyen"
+              id="profilePhoto"
+            />
             <span>LN</span>
           </div>
 
           <div class="profile-summary">
-            <h2>Open to Internship</h2>
-            <p>AI/ML · Backend · Full-stack · IoT · Computer Vision</p>
+            <h2 data-i18n="hero.cardTitle">Open to Internship</h2>
+            <p data-i18n="hero.cardText">AI/ML · Software Engineering · IoT · Computer Vision</p>
           </div>
         </div>
       </div>
@@ -72,20 +114,20 @@
     <section id="about" class="section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">About Me</p>
-          <h2>Building practical software systems across AI, IoT, Cloud, and Web.</h2>
+          <p class="eyebrow" data-i18n="about.eyebrow">About Me</p>
+          <h2 data-i18n="about.title">Building practical software systems across AI, IoT, Cloud, and Web.</h2>
         </div>
 
         <div class="about-grid">
           <div class="about-text">
-            <p>
+            <p data-i18n="about.paragraph1">
               I am a final-year Computer Science student with hands-on experience in academic,
               research, and team-based projects. My current focus is building a flexible technical
               portfolio that demonstrates my ability to learn, develop, integrate, and document
               real software systems.
             </p>
 
-            <p>
+            <p data-i18n="about.paragraph2">
               My project experience includes an ESP32-based Smart Door System with fingerprint
               authentication, face recognition, cloud API integration, and a local web dashboard.
               I also have experience with BERT-based text classification experiments and machine
@@ -94,13 +136,13 @@
           </div>
 
           <div class="info-card">
-            <h3>Profile</h3>
+            <h3 data-i18n="profile.title">Profile</h3>
             <ul>
-              <li><strong>Location:</strong> Ho Chi Minh City, Vietnam</li>
-              <li><strong>University:</strong> Industrial University of Ho Chi Minh City</li>
-              <li><strong>Major:</strong> Computer Science</li>
-              <li><strong>Status:</strong> Final-year student</li>
-              <li><strong>GPA:</strong> 8.70/10.00 · 3.68/4.00</li>
+              <li data-i18n-html="profile.location"><strong>Location:</strong> Ho Chi Minh City, Vietnam</li>
+              <li data-i18n-html="profile.university"><strong>University:</strong> Industrial University of Ho Chi Minh City</li>
+              <li data-i18n-html="profile.major"><strong>Major:</strong> Computer Science</li>
+              <li data-i18n-html="profile.status"><strong>Status:</strong> Final-year student</li>
+              <li data-i18n-html="profile.gpa"><strong>GPA:</strong> 8.70/10.00 · 3.68/4.00</li>
             </ul>
           </div>
         </div>
@@ -111,23 +153,31 @@
     <section id="education" class="section alt-section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Education</p>
-          <h2>Academic Background</h2>
+          <p class="eyebrow" data-i18n="education.eyebrow">Education</p>
+          <h2 data-i18n="education.title">Academic Background</h2>
         </div>
 
         <div class="timeline-card">
           <div>
-            <h3>Industrial University of Ho Chi Minh City</h3>
-            <p class="muted">Bachelor of Information Technology, Major in Computer Science</p>
-            <p class="muted">Expected Graduation: 2026</p>
+            <h3 data-i18n="education.school">Industrial University of Ho Chi Minh City</h3>
+            <p class="muted" data-i18n="education.degree">Bachelor of Information Technology, Major in Computer Science</p>
+            <p class="muted" data-i18n="education.graduation">Expected Graduation: 2026</p>
           </div>
 
           <ul class="education-list">
-            <li>Cumulative GPA: <strong>8.70/10.00 · 3.68/4.00</strong></li>
-            <li>Academic Classification: <strong>Excellent</strong></li>
-            <li>Current status: final semester student</li>
-            <li>Remaining: Graduation Thesis and Enterprise Internship</li>
+            <li data-i18n-html="education.gpa">Cumulative GPA: <strong>8.70/10.00 · 3.68/4.00</strong></li>
+            <li data-i18n-html="education.classification">Academic Classification: <strong>Excellent</strong></li>
+            <li data-i18n="education.current">Current status: final semester student</li>
+            <li data-i18n="education.remaining">Remaining: Graduation Thesis and Enterprise Internship</li>
           </ul>
+        </div>
+
+        <div class="info-card wide-card scholarship-card">
+          <div class="award-badge success-badge" data-i18n="education.scholarshipBadge">Academic Scholarships</div>
+          <h3 data-i18n="education.scholarshipTitle">Merit-based Study Encouragement Scholarships</h3>
+          <p data-i18n="education.scholarshipText">
+            During my studies at Industrial University of Ho Chi Minh City, I received multiple merit-based study encouragement scholarships across several semesters, with scholarship levels ranging from 30% to 100% of tuition fees.
+          </p>
         </div>
       </div>
     </section>
@@ -136,24 +186,24 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Skills</p>
-          <h2>Technical Skills</h2>
+          <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
+          <h2 data-i18n="skills.title">Technical Skills</h2>
         </div>
 
         <div class="skills-grid">
           <div class="skill-card">
-            <h3>Programming</h3>
+            <h3 data-i18n="skills.programming">Programming</h3>
             <div class="tags">
               <span>Python</span>
               <span>C/C++</span>
               <span>Java</span>
-              <span>JavaScript</span>
               <span>SQL</span>
+              <span>SQL Server</span>
             </div>
           </div>
 
           <div class="skill-card">
-            <h3>AI / Machine Learning</h3>
+            <h3 data-i18n="skills.ai">AI / Machine Learning</h3>
             <div class="tags">
               <span>Machine Learning</span>
               <span>Deep Learning</span>
@@ -166,31 +216,36 @@
           </div>
 
           <div class="skill-card">
-            <h3>Backend / Cloud</h3>
+            <h3 data-i18n="skills.backend">Backend / Cloud Exposure</h3>
             <div class="tags">
               <span>FastAPI</span>
-              <span>REST API</span>
-              <span>Docker</span>
+              <span>REST API Integration</span>
+              <span>Cloud Face Verification</span>
               <span>Google Cloud Run</span>
               <span>Google Cloud Storage</span>
+              <span>ESP32-Cloud Communication</span>
             </div>
           </div>
 
           <div class="skill-card">
-            <h3>Frontend / Tools</h3>
+            <h3 data-i18n="skills.frontend">Web Fundamentals / Tools</h3>
             <div class="tags">
               <span>HTML</span>
               <span>CSS</span>
-              <span>React</span>
+              <span>JavaScript</span>
               <span>Git</span>
               <span>GitHub</span>
               <span>VS Code</span>
               <span>PlatformIO</span>
+              <span>Docker</span>
+              <span>Google Colab</span>
+              <span>Kaggle</span>
+              <span>AI-assisted Development</span>
             </div>
           </div>
 
           <div class="skill-card">
-            <h3>Embedded / IoT</h3>
+            <h3 data-i18n="skills.embedded">Embedded / IoT</h3>
             <div class="tags">
               <span>ESP32</span>
               <span>PlatformIO</span>
@@ -208,25 +263,25 @@
     <section id="projects" class="section alt-section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Projects</p>
-          <h2>Featured Projects</h2>
+          <p class="eyebrow" data-i18n="projects.eyebrow">Projects</p>
+          <h2 data-i18n="projects.title">Featured Projects</h2>
         </div>
 
         <div class="projects-grid">
           <!-- Smart Door System -->
           <article class="project-card featured-project">
             <div class="project-content">
-              <p class="project-type">Team Project · IoT · Computer Vision · Cloud</p>
-              <h3>Smart Door System</h3>
+              <p class="project-type" data-i18n="projects.smartDoor.type">Team Project · IoT · Computer Vision · Cloud</p>
+              <h3 data-i18n="projects.smartDoor.title">Smart Door System</h3>
 
-              <p>
+              <p data-i18n="projects.smartDoor.description">
                 An ESP32-based smart access control system integrating fingerprint authentication,
                 face recognition, TFT touch interface, local web dashboard, and cloud-based face verification.
               </p>
 
               <div class="project-section">
-                <h4>My Role</h4>
-                <p>
+                <h4 data-i18n="projects.roleTitle">My Role</h4>
+                <p data-i18n="projects.smartDoor.role">
                   ESP32 firmware development, web dashboard implementation, cloud face recognition
                   API integration, access workflow design, and technical documentation.
                 </p>
@@ -243,8 +298,8 @@
               </div>
 
               <div class="project-links">
-                <a href="https://github.com/ptlocnguyen/Smart_Door_System" target="_blank">GitHub</a>
-                <a href="#" target="_blank">Demo Video</a>
+                <a href="https://github.com/ptlocnguyen/Smart_Door_System" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" data-i18n="projects.demoVideo">Demo Video</a>
               </div>
             </div>
           </article>
@@ -252,10 +307,10 @@
           <!-- NLP Project -->
           <article class="project-card">
             <div class="project-content">
-              <p class="project-type">Academic / Research Project · NLP · Machine Learning</p>
-              <h3>BERT-based Text Classification</h3>
+              <p class="project-type" data-i18n="projects.bert.type">Academic / Research Project · NLP · Machine Learning</p>
+              <h3 data-i18n="projects.bert.title">BERT-based Text Classification</h3>
 
-              <p>
+              <p data-i18n="projects.bert.description">
                 A machine learning project using BERT-based models for text classification experiments,
                 including preprocessing, model training, evaluation, and metric analysis.
               </p>
@@ -269,7 +324,7 @@
               </div>
 
               <div class="project-links">
-                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
           </article>
@@ -277,24 +332,24 @@
           <!-- Future Personal Project -->
           <article class="project-card">
             <div class="project-content">
-              <p class="project-type">Personal Project · Backend · Full-stack</p>
-              <h3>Internship Application Tracker</h3>
+              <p class="project-type" data-i18n="projects.tracker.type">Personal Project · Database · Web Fundamentals</p>
+              <h3 data-i18n="projects.tracker.title">Internship Application Tracker</h3>
 
-              <p>
-                A planned personal project for tracking internship applications, practicing REST API design,
-                authentication, database integration, and frontend-backend communication.
+              <p data-i18n="projects.tracker.description">
+                A planned personal project for tracking internship applications while practicing relational
+                database design, SQL Server queries, and a basic HTML/CSS/JavaScript web interface.
               </p>
 
               <div class="tags">
-                <span>FastAPI</span>
-                <span>SQLite/PostgreSQL</span>
-                <span>React</span>
-                <span>JWT</span>
-                <span>REST API</span>
+                <span>SQL Server</span>
+                <span>Database Design</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
               </div>
 
               <div class="project-links">
-                <a href="#" target="_blank">Coming Soon</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" data-i18n="projects.comingSoon">Coming Soon</a>
               </div>
             </div>
           </article>
@@ -306,23 +361,111 @@
     <section id="research" class="section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Research & Awards</p>
-          <h2>Academic Activities</h2>
+          <p class="eyebrow" data-i18n="research.eyebrow">Research & Awards</p>
+          <h2 data-i18n="research.title">Academic Activities</h2>
         </div>
 
         <div class="info-card wide-card">
-          <h3>Research Experience</h3>
-          <p>
+          <h3 data-i18n="research.experienceTitle">Research Experience</h3>
+          <p data-i18n="research.experienceText">
             Participated in scientific research activities related to natural language processing,
             machine learning, and robust text classification. Experienced in reading papers,
             preparing experiments, evaluating models, and presenting technical results.
           </p>
         </div>
 
+        <div class="info-card wide-card research-paper-card">
+          <div class="award-badge" data-i18n="research.awardBadge">Excellent Presentation Award</div>
+          <h3 data-i18n="research.aslTitle">Deep Learning Based Real-Time Recognition of the ASL Alphabet from Hand Gestures</h3>
+          <p data-i18n="research.aslDescription">
+            In December 2025, I worked with my team on this computer vision research paper for the 2nd Faculty-level Student Scientific Research Conference 2025 at Industrial University of Ho Chi Minh City. The paper compares deep learning approaches for real-time ASL alphabet recognition from hand gestures.
+          </p>
+
+          <ul class="research-list">
+            <li data-i18n-html="research.aslEvent"><strong>Event:</strong> Faculty-level Student Scientific Research Conference, 2nd edition, 2025 - Faculty of Information Technology, IUH</li>
+            <li data-i18n-html="research.aslDate"><strong>Time:</strong> December 2025</li>
+            <li data-i18n-html="research.aslAward"><strong>Award:</strong> Excellent Presentation Award</li>
+            <li data-i18n-html="research.aslAuthors"><strong>Authors:</strong> Ngo Binh Xuyen, Phan Ton Loc Nguyen, Nguyen Quoc Viet, Le Thanh Dao, Le Thi Vinh Thanh</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="assets/paper/ASL_Computer_Vision_Eng.pdf" target="_blank" rel="noopener noreferrer" data-i18n="research.viewPaper">View Paper</a>
+          </div>
+        </div>
+
+        <div class="info-card wide-card research-paper-card">
+          <div class="award-badges">
+            <div class="award-badge" data-i18n="research.covidPromisingAward">Promising Award</div>
+            <div class="award-badge" data-i18n="research.covidPotentialAward">Potential Award</div>
+          </div>
+          <h3 data-i18n="research.covidTitle">A Modular Two-Stage Deep Learning Pipeline for COVID-19 Screening and Lesion Localization from Chest X-ray Images</h3>
+          <p data-i18n="research.covidDescription">
+            In December 2025, I was also a co-author of this medical imaging research paper at the same 2nd Faculty-level Student Scientific Research Conference 2025 at Industrial University of Ho Chi Minh City. The work proposes a modular two-stage deep learning pipeline for COVID-19 screening and lesion localization from chest X-ray images.
+          </p>
+
+          <ul class="research-list">
+            <li data-i18n-html="research.covidEvent"><strong>Event:</strong> Faculty-level Student Scientific Research Conference, 2nd edition, 2025 - Faculty of Information Technology, IUH</li>
+            <li data-i18n-html="research.covidDate"><strong>Time:</strong> December 2025</li>
+            <li data-i18n-html="research.covidAwards"><strong>Awards:</strong> Promising Award and Potential Award</li>
+            <li data-i18n-html="research.covidAuthors"><strong>Authors:</strong> Ngoc-Le Nguyen, Vu-Lam Nguyen, Minh-Tu Tran, Ton-Loc-Nguyen Phan, Van-Ninh Ngo, Quoc-Viet Nguyen</li>
+          </ul>
+
+          <div class="conference-update">
+            <div class="award-badge success-badge" data-i18n="research.aiseiBadge">Accepted at AISEI 2026</div>
+            <h4 data-i18n="research.aiseiTitle">International Conference on Artificial Intelligence for Sustainable Engineering and Innovation</h4>
+            <p data-i18n="research.aiseiDescription">
+              In April 2026, the team submitted and presented this paper at AISEI 2026. The paper was accepted, received positive double-blind review scores and comments, completed the required copyright-related registration process, and was recognized with a participation certificate.
+            </p>
+
+            <ul class="research-list compact-list">
+              <li data-i18n-html="research.aiseiPaperId"><strong>Paper ID:</strong> #174 / 1571257524</li>
+              <li data-i18n-html="research.aiseiConference"><strong>Conference:</strong> 2026 International Conference on Artificial Intelligence for Sustainable Engineering and Innovation (AISEI)</li>
+              <li data-i18n-html="research.aiseiTrack"><strong>Track:</strong> Healthcare Engineering and Biomedical AI</li>
+              <li data-i18n-html="research.aiseiRole"><strong>Role:</strong> Author / co-author of the accepted paper</li>
+              <li data-i18n-html="research.aiseiStatus"><strong>Status:</strong> Accepted and presented to the conference committee</li>
+              <li data-i18n-html="research.aiseiDate"><strong>Conference date:</strong> 27-28 April 2026</li>
+              <li data-i18n-html="research.aiseiLocation"><strong>Location:</strong> Jadara University, Jordan</li>
+              <li data-i18n-html="research.aiseiReview"><strong>Review feedback:</strong> Positive double-blind review comments and good evaluation scores for significance and presentation</li>
+              <li data-i18n-html="research.aiseiCopyright"><strong>Copyright process:</strong> IEEE copyright-related registration completed according to the conference requirements</li>
+              <li data-i18n-html="research.aiseiRegistration"><strong>Registration:</strong> Conference registration completed for the accepted paper</li>
+              <li data-i18n-html="research.aiseiCertificate"><strong>Certificate:</strong> Participation certificate issued by AISEI 2026</li>
+            </ul>
+          </div>
+
+          <div class="project-links">
+            <a href="assets/paper/Modular%20Two-Stage%20DL%20Pipeline%20for%20COVID-19.pdf" target="_blank" rel="noopener noreferrer" data-i18n="research.viewPaper">View Paper</a>
+            <a href="assets/certificates/aisei-2026-certificate.pdf" target="_blank" rel="noopener noreferrer" data-i18n="research.viewCertificate">View Certificate</a>
+          </div>
+        </div>
+
+        <div class="info-card wide-card research-paper-card">
+          <div class="award-badges">
+            <div class="award-badge" data-i18n="research.edgePromisingAward">Promising Award</div>
+            <div class="award-badge success-badge" data-i18n="research.edgeCertificateBadge">Participation Certificate</div>
+          </div>
+          <h3 data-i18n="research.edgeTitle">An Event-Driven Edge AI System for Multi-Camera Surveillance</h3>
+          <p data-i18n="research.edgeDescription">
+            In May 2026, I was a co-author of this Edge AI and computer vision research paper at the 1st Student Scientific Research Conference 2026 of the Faculty of Information Technology, Industrial University of Ho Chi Minh City. The work proposes an event-driven multi-camera surveillance system deployed on edge devices for real-time monitoring, face recognition, tracking, counting, and event-level fusion.
+          </p>
+
+          <ul class="research-list">
+            <li data-i18n-html="research.edgeEvent"><strong>Event:</strong> Student Scientific Research Conference, 1st edition, 2026 - Faculty of Information Technology, IUH</li>
+            <li data-i18n-html="research.edgeDate"><strong>Time:</strong> May 2026</li>
+            <li data-i18n-html="research.edgeCertificateDate"><strong>Certificate date:</strong> 22 May 2026</li>
+            <li data-i18n-html="research.edgeAward"><strong>Award:</strong> Promising Award</li>
+            <li data-i18n-html="research.edgeCertificate"><strong>Certificate:</strong> Participation certificate issued by the Faculty of Information Technology</li>
+            <li data-i18n-html="research.edgeAuthors"><strong>Authors:</strong> Tran Minh Tu, Phan Ton Loc Nguyen, Nguyen Ngoc Le</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="assets/paper/An_Event_Driven_Edge_AI_System_for_Multi_Camera_Surveillance.pdf" target="_blank" rel="noopener noreferrer" data-i18n="research.viewPaper">View Paper</a>
+          </div>
+        </div>
+
         <div class="info-card wide-card">
-          <h3>Awards</h3>
-          <p>
-            Add your research awards, competition awards, certificates, or academic achievements here.
+          <h3 data-i18n="research.awardsTitle">Awards</h3>
+          <p data-i18n="research.awardsText">
+            Excellent Presentation Award, Promising Award, and Potential Award at student scientific research conferences and AI-related research events organized by the Faculty of Information Technology, Industrial University of Ho Chi Minh City.
           </p>
         </div>
       </div>
@@ -332,8 +475,8 @@
     <section id="contact" class="section alt-section">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Contact</p>
-          <h2>Let's connect</h2>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 data-i18n="contact.title">Let's connect</h2>
         </div>
 
         <div class="contact-grid">
@@ -342,14 +485,14 @@
             <strong>ptlocnguyen@gmail.com</strong>
           </a>
 
-          <a href="https://github.com/ptlocnguyen" target="_blank" class="contact-card">
+          <a href="https://github.com/ptlocnguyen" target="_blank" rel="noopener noreferrer" class="contact-card">
             <span>GitHub</span>
             <strong>github.com/ptlocnguyen</strong>
           </a>
 
-          <a href="#" target="_blank" class="contact-card">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="contact-card">
             <span>LinkedIn</span>
-            <strong>Add your LinkedIn profile</strong>
+            <strong data-i18n="contact.linkedinPlaceholder">Add your LinkedIn profile</strong>
           </a>
         </div>
       </div>
@@ -357,7 +500,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Phan Ton Loc Nguyen. Built with HTML, CSS, JavaScript, and GitHub Pages.</p>
+    <p data-i18n="footer.text">© 2026 Phan Ton Loc Nguyen. Built with HTML, CSS, JavaScript, and GitHub Pages.</p>
   </footer>
 
   <script src="js/main.js"></script>
