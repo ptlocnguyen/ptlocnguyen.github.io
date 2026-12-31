@@ -36,6 +36,7 @@
       interests: "Professional interests", interestsBody: "Applied AI, NLP, vision-language models, computer vision, software engineering, IoT and scientific research.",
       contactTitle: "Contact", contactLead: "Open to 2027 AI and software engineering internship opportunities.",
       email: "Email", github: "GitHub", orcid: "ORCID", portfolio: "Portfolio",
+      aboutLink: "More about me", contactLink: "Get in touch",
       copy: "Phan Ton Loc Nguyen", close: "Close image", imageHint: "Select to enlarge image",
       unavailable: "No public source link is provided for this private or academic project."
     },
@@ -70,6 +71,7 @@
       interests: "Định hướng nghề nghiệp", interestsBody: "AI ứng dụng, NLP, mô hình thị giác-ngôn ngữ, thị giác máy tính, kỹ thuật phần mềm, IoT và nghiên cứu khoa học.",
       contactTitle: "Liên hệ", contactLead: "Sẵn sàng cho cơ hội thực tập AI và kỹ thuật phần mềm năm 2027.",
       email: "Email", github: "GitHub", orcid: "ORCID", portfolio: "Portfolio",
+      aboutLink: "Xem thêm về tôi", contactLink: "Liên hệ",
       copy: "Phan Tôn Lộc Nguyên", close: "Đóng ảnh", imageHint: "Chọn để phóng to",
       unavailable: "Dự án private hoặc học thuật này không có liên kết source công khai."
     }
@@ -145,10 +147,17 @@
     return '<div class="section-heading"><p class="eyebrow">' + escape(eyebrow) + '</p><' + tag + '>' + escape(title) + '</' + tag + '>' + (body ? '<p>' + escape(body) + '</p>' : "") + '</div>';
   }
   function home() {
-    const featured = [projects[0], projects[1], projects[2], projects[6]];
-    return '<main><section class="hero section"><div class="container hero-grid"><div><p class="eyebrow">' + t("intro") + '</p><h1>' + t("headline") + '</h1><p class="lead">' + t("hero") + '</p><div class="actions"><a class="button primary" href="' + route("projects/") + '">' + t("explore") + '</a><a class="button secondary" href="' + route("research/") + '">' + t("researchLink") + '</a></div><div class="hero-facts"><span><strong>3.66 / 4.00</strong>' + t("gpa") + '</span><span><strong>Nov 2027</strong>' + t("grad") + '</span></div></div><figure class="portrait"><img src="' + route("assets/images/profile.webp") + '" alt="Portrait of Phan Ton Loc Nguyen" width="1430" height="1787"><figcaption>Phan Ton Loc Nguyen<br><small>' + t("profile") + '</small></figcaption></figure></div></section>' +
-      '<section class="section alt"><div class="container">' + sectionHeading("01 / " + t("projects"), t("featured"), t("featuredText")) + '<div class="project-grid">' + featured.map(card).join("") + '</div><p class="section-link">' + link(t("viewAll") + " →", route("projects/")) + '</p></div></section>' +
-      '<section class="section"><div class="container research-teaser">' + sectionHeading("02 / " + t("research"), t("researchHighlights"), t("researchText")) + '<div class="teaser-list"><a href="' + projectUrl(projects[0]) + '"><strong>VietInfographicQA</strong><span>' + t("thesis") + '</span></a><a href="' + route("research/") + '"><strong>IEEE AISEI · IJIES · SSRC</strong><span>' + t("published") + '</span></a></div><p class="section-link">' + link(t("researchLink") + " →", route("research/")) + '</p></div></section></main>';
+    const featured = [projects[0], projects[1], projects[2]];
+    const papers = [
+      ["SSRC 2026", projects[0].title, t("firstAuthor"), projects[0]],
+      ["IEEE AISEI 2026", projects[3].title, t("fourthAuthor"), projects[3]],
+      ["IJIES 2026", projects[4].title, t("secondAuthor"), projects[4]]
+    ];
+    return '<main class="home-main"><section id="introduction" class="hero section home-panel"><div class="container hero-grid"><div><p class="eyebrow">' + t("intro") + '</p><h1>' + t("headline") + '</h1><p class="lead">' + t("hero") + '</p><div class="actions"><a class="button primary" href="' + route("projects/") + '">' + t("explore") + '</a><a class="button secondary" href="' + route("research/") + '">' + t("researchLink") + '</a></div><div class="hero-facts"><span><strong>3.66 / 4.00</strong>' + t("gpa") + '</span><span><strong>Nov 2027</strong>' + t("grad") + '</span></div></div><figure class="portrait"><img src="' + route("assets/images/profile.webp") + '" alt="Portrait of Phan Ton Loc Nguyen" width="1430" height="1787"><figcaption>Phan Ton Loc Nguyen<br><small>' + t("profile") + '</small></figcaption></figure></div></section>' +
+      '<section id="featured" class="section alt home-panel home-featured"><div class="container">' + sectionHeading("01 / " + t("projects"), t("featured"), t("featuredText")) + '<div class="project-grid">' + featured.map(card).join("") + '</div><p class="section-link">' + link(t("viewAll") + " →", route("projects/")) + '</p></div></section>' +
+      '<section id="publications" class="section home-panel home-research"><div class="container">' + sectionHeading("02 / " + t("research"), t("researchHighlights"), t("researchText")) + '<div class="home-paper-grid">' + papers.map(([venue, title, role, p]) => '<a class="home-paper" href="' + projectUrl(p) + '"><span class="eyebrow">' + escape(venue) + '</span><strong>' + escape(title) + '</strong><span>' + escape(role) + '</span><span class="card-action">' + t("detail") + ' →</span></a>').join("") + '</div><div class="home-thesis"><span>' + t("thesis") + ' · VietInfographicQA</span>' + link(t("researchLink") + " →", route("research/")) + '</div></div></section>' +
+      '<section id="expertise" class="section alt home-panel home-about"><div class="container home-about-grid"><div>' + sectionHeading("03 / " + t("about"), t("aboutTitle")) + '<p class="lead">' + t("aboutLead") + '</p><p>' + t("aboutBody") + '</p><p class="section-link">' + link(t("aboutLink") + " →", route("about/")) + '</p></div><div class="home-skills"><h3>' + t("skills") + '</h3><ul><li>Python · PyTorch · Transformers · PEFT / QLoRA</li><li>Model evaluation · NLP · Vision-language models</li><li>Computer vision · OpenCV · MediaPipe Pose</li><li>REST APIs · FastAPI · Cloudflare Workers</li><li>ESP32-S3 · C++ · SQL · Git</li></ul></div></div></section>' +
+      '<section id="connect" class="section home-panel home-contact"><div class="container home-contact-inner">' + sectionHeading("04 / " + t("contact"), t("contactTitle"), t("contactLead")) + '<div class="contact-grid"><a class="contact-card" href="mailto:ptlocnguyen@gmail.com"><span>' + t("email") + '</span><strong>ptlocnguyen@gmail.com</strong><span aria-hidden="true">↗</span></a><a class="contact-card" href="https://github.com/ptlocnguyen" target="_blank" rel="noopener noreferrer"><span>' + t("github") + '</span><strong>github.com/ptlocnguyen</strong><span aria-hidden="true">↗</span></a><a class="contact-card" href="https://orcid.org/0009-0002-4621-4533" target="_blank" rel="noopener noreferrer"><span>' + t("orcid") + '</span><strong>0009-0002-4621-4533</strong><span aria-hidden="true">↗</span></a></div><p class="section-link">' + link(t("contactLink") + " →", route("contact/")) + '</p></div>' + footer() + '</section></main>';
   }
   function catalog() {
     return '<main class="section"><div class="container">' + sectionHeading("Work / 2025–2027", t("catalogTitle"), t("catalogText"), 1) +
@@ -264,8 +273,9 @@
   }
   function render() {
     document.documentElement.lang = lang;
+    document.documentElement.classList.toggle("home-page", page === "home");
     const views = {home, projects:catalog, project:detail, research, about, contact};
-    document.body.innerHTML = header() + (views[page] || home)().replace("<main", '<main id="mainContent"') + footer();
+    document.body.innerHTML = header() + (views[page] || home)().replace("<main", '<main id="mainContent"') + (page === "home" ? "" : footer());
     if (page !== "project") document.title = (page === "home" ? "Phan Ton Loc Nguyen" : t(page === "projects" ? "catalogTitle" : page === "research" ? "researchTitle" : page === "about" ? "aboutTitle" : "contactTitle")) + " | Portfolio";
     const project = projects.find(item => item.slug === slug);
     document.querySelector('meta[name="description"]').content = project
